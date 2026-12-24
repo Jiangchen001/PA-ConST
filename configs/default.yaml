@@ -1,0 +1,34 @@
+project: PA-ConST
+seed: 42
+cohorts:
+  - her2st
+  - cscc
+encoders:
+  - resnet50
+  - dinov2_base
+  - phikon
+  - phikon_v2
+primary_encoder: phikon_v2
+n_genes_main: 1000
+hvg_scales:
+  - 500
+  - 1000
+  - 2000
+eps:
+  k_neighbors: 10
+  metric: euclidean
+  mode: slide_mean
+module_a:
+  hidden_dim: 256
+  dropout: 0.2
+  use_spatial: true
+  gate_mode: hybrid_stop
+  quantile_cutoff: 0.4
+  epochs: 75
+  lr: 0.001
+  weight_decay: 0.0001
+module_b_c:
+  k_ood: 15
+  pca_dim: 32
+  alpha: 0.10
+  n_prototypes: 24

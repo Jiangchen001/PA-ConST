@@ -1,0 +1,19 @@
+# Raw/processed datasets & cached large embeddings (reproducible via scripts/)
+data/raw/
+data/processed/
+data/features/
+references/
+results/tables/*.npz
+
+# Manuscript drafts & submission bundles (keep private outside public code repo)
+manuscript/
+
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+Thumbs.db

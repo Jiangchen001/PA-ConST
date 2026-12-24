@@ -1,0 +1,15 @@
+{
+  "elapsed_sec": 903.1,
+  "exp1_scaling_cscc.csv": 32,
+  "exp1_scaling_her2st.csv": 64,
+  "exp2_grad_conflict_cscc.csv": 60,
+  "exp2_grad_conflict_her2st.csv": 120,
+  "exp2_module_a_cscc.csv": 72,
+  "exp2_module_a_her2st.csv": 144,
+  "exp3_uncertainty_conformal_cscc.csv": 28,
+  "exp3_uncertainty_conformal_her2st.csv": 56,
+  "exp4_ablation_cscc.csv": 28,
+  "exp4_ablation_her2st.csv": 56,
+  "exp4b_cross_cohort_shift.csv": 4,
+  "exp5_downstream_biology_her2st.csv": 49
+}
