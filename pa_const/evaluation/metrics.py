@@ -9,7 +9,7 @@ Includes:
      - Unexpected-Error AUROC: detecting top-10% positive residual errors after controlling mu
   3. Conformal interval metrics: Empirical Coverage, MPIW, Size-Stratified Coverage (SSC).
   4. Downstream spatial biology metrics: Leiden/KMeans clustering ARI & NMI against
-     pathologist ground-truth tissue regions, plus differential expression FDR.
+     pathologist ground-truth tissue regions, plus empirical differential expression disagreement.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ def compute_prediction_metrics(
     y_pred: np.ndarray,
     eps_bins: np.ndarray | None = None,
 ) -> dict[str, float]:
-    """Compute overall and EPS-quantile stratified gene-wise PCC, SCC, and RMSE."""
+    """Legacy summary. pcc_top50 is an oracle, not the training-defined EPS panel."""
     n_genes = y_true.shape[1]
     pccs = np.array([safe_pearson(y_true[:, g], y_pred[:, g]) for g in range(n_genes)])
     sccs = np.array([safe_spearman(y_true[:, g], y_pred[:, g]) for g in range(n_genes)])
@@ -214,14 +214,17 @@ def evaluate_downstream_de_fdr(
     gene_mask: np.ndarray | None = None,
     fdr_alpha: float = 0.05,
 ) -> dict[str, float]:
-    """Compare tumor-vs-non-tumor DE calls from predicted ST against true ST ground truth."""
+    """Directional comparison with measured ST using a fixed reference family.
+
+    de_fdr is retained as a legacy key for empirical disagreement (de_fdp).
+    """
     g1 = group_labels == 1
     g0 = group_labels == 0
     if g1.sum() < 10 or g0.sum() < 10:
         return {"de_precision": np.nan, "de_fdr": np.nan, "de_f1": np.nan, "n_called": 0}
 
     n_genes = y_true.shape[1]
-    idx = np.arange(n_genes) if gene_mask is None else np.where(gene_mask)[0]
+    idx = np.arange(n_genes)
     if len(idx) < 5:
         return {"de_precision": np.nan, "de_fdr": np.nan, "de_f1": np.nan, "n_called": 0}
 
@@ -237,6 +240,8 @@ def evaluate_downstream_de_fdr(
     dir_true = np.sign(y_true[g1][:, idx].mean(axis=0) - y_true[g0][:, idx].mean(axis=0))
     dir_pred = np.sign(y_pred[g1][:, idx].mean(axis=0) - y_pred[g0][:, idx].mean(axis=0))
 
+    if gene_mask is not None:
+        sig_pred &= np.asarray(gene_mask, dtype=bool)
     tp = int(np.sum(sig_pred & sig_true & (dir_true == dir_pred)))
     n_pred = int(np.sum(sig_pred))
     n_true = int(np.sum(sig_true))
@@ -248,7 +253,10 @@ def evaluate_downstream_de_fdr(
 
     return {
         "de_precision": float(precision) if np.isfinite(precision) else np.nan,
-        "de_fdr": float(fdr) if np.isfinite(fdr) else np.nan,
+        "de_fdr": float(fdr),
+        "de_fdp": float(fdr),
+        "de_recall": float(recall),
+        "n_reference": n_true,
         "de_f1": float(f1) if np.isfinite(f1) else np.nan,
         "n_called": n_pred,
     }

@@ -3,7 +3,7 @@
 Fuses complementary risk signals for virtual spatial transcriptomics:
   1. Detached heteroscedastic aleatoric spread ``sigma_ale(i, g)`` (fine-grained spot-gene spread)
   2. Spot-level morphology OOD shift in frozen pathology FM space ``d_ood(h_i)``
-     (strictly orthogonal to predicted mean ``mu_hat``, catches cross-patient & cross-organ shift)
+     (computed without the mean head, potentially correlated with its output)
   3. Local morphological neighbor residual dispersion ``v_morph(i, g)``
   4. Gene-level training-fold predictability prior ``EPS_g``
 """
@@ -64,7 +64,7 @@ class OODEPSRiskScorer:
         """Fit morphological reference manifold strictly on training spots."""
         X_norm = l2_normalize(X_train)
         k_eff = min(self.k_ood, len(X_norm) - 1)
-        self.nn_ = NearestNeighbors(n_neighbors=k_eff, metric="cosine", n_jobs=-1)
+        self.nn_ = NearestNeighbors(n_neighbors=k_eff, metric="cosine", n_jobs=1)
         self.nn_.fit(X_norm)
 
         d_pca = min(self.pca_dim, X_norm.shape[1], max(2, X_norm.shape[0] - 2))
@@ -149,7 +149,7 @@ class OODEPSRiskScorer:
         mu_cal: np.ndarray,
         ale_cal: np.ndarray | None = None,
     ) -> "OODEPSRiskScorer":
-        """Fit scale fusion weights on held-out calibration patients via Laplace NLL."""
+        """Fit scale fusion weights on inner validation data only. Never reuse these labels for interval quantiles."""
         comps = self.get_components(X_cal, ale_std=ale_cal)
         err = np.abs(y_cal - mu_cal).astype(np.float64)
 

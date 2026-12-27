@@ -1,0 +1,222 @@
+{
+  "internal_90": {
+    "Conf. Gaussian NLL": {
+      "coverage": 0.8639,
+      "width": 2.4928,
+      "winkler": 3.4513,
+      "auc": 0.6122,
+      "coupling": 0.4905,
+      "partial": 0.0197
+    },
+    "Gaussian NLL": {
+      "coverage": 0.8908,
+      "width": 2.6027,
+      "winkler": 3.4022,
+      "auc": 0.6265,
+      "coupling": 0.5225,
+      "partial": 0.0184
+    },
+    "PA-ConST (GlobalCP)": {
+      "coverage": 0.8762,
+      "width": 2.5998,
+      "winkler": 3.5143,
+      "auc": 0.609,
+      "coupling": 0.4673,
+      "partial": 0.1033
+    },
+    "PA-ConST (LocalCP)": {
+      "coverage": 0.8767,
+      "width": 2.6039,
+      "winkler": 3.5163,
+      "auc": 0.6088,
+      "coupling": 0.4658,
+      "partial": 0.1035
+    },
+    "SplitCP (Gated)": {
+      "coverage": 0.864,
+      "width": 2.4981,
+      "winkler": 3.4873,
+      "auc": 0.6029,
+      "coupling": 0.5234,
+      "partial": NaN
+    },
+    "SplitCP (Uniform)": {
+      "coverage": 0.8623,
+      "width": 2.4618,
+      "winkler": 3.4431,
+      "auc": 0.6043,
+      "coupling": 0.5361,
+      "partial": NaN
+    },
+    "TISSUE (NM'24)": {
+      "coverage": 0.8953,
+      "width": 2.9829,
+      "winkler": 3.8878,
+      "auc": 0.529,
+      "coupling": 0.113,
+      "partial": 0.013
+    }
+  },
+  "transfers_90": {
+    "Breast->CRC Visium | Conf. Gaussian NLL": {
+      "coverage": 0.8268,
+      "width": 2.1455,
+      "winkler": 3.0518,
+      "auc": 0.581,
+      "coupling": 0.5759,
+      "partial": 0.0262
+    },
+    "Breast->CRC Visium | Gaussian NLL": {
+      "coverage": 0.844,
+      "width": 2.1477,
+      "winkler": 3.032,
+      "auc": 0.6123,
+      "coupling": 0.3083,
+      "partial": 0.0294
+    },
+    "Breast->CRC Visium | PA-ConST (GlobalCP)": {
+      "coverage": 0.9292,
+      "width": 2.6736,
+      "winkler": 3.1544,
+      "auc": 0.5782,
+      "coupling": 0.4713,
+      "partial": 0.149
+    },
+    "Breast->CRC Visium | PA-ConST (LocalCP)": {
+      "coverage": 0.9286,
+      "width": 2.6703,
+      "winkler": 3.1564,
+      "auc": 0.5776,
+      "coupling": 0.462,
+      "partial": 0.1491
+    },
+    "Breast->CRC Visium | SplitCP": {
+      "coverage": 0.8289,
+      "width": 2.1381,
+      "winkler": 3.1121,
+      "auc": 0.5938,
+      "coupling": 0.5578,
+      "partial": NaN
+    },
+    "Breast->Skin ST | Conf. Gaussian NLL": {
+      "coverage": 0.9164,
+      "width": 3.0019,
+      "winkler": 3.7327,
+      "auc": 0.5852,
+      "coupling": 0.4234,
+      "partial": 0.06
+    },
+    "Breast->Skin ST | Gaussian NLL": {
+      "coverage": 0.9078,
+      "width": 3.0471,
+      "winkler": 4.0418,
+      "auc": 0.5827,
+      "coupling": 0.6985,
+      "partial": 0.0623
+    },
+    "Breast->Skin ST | PA-ConST (GlobalCP)": {
+      "coverage": 0.971,
+      "width": 4.2525,
+      "winkler": 4.5867,
+      "auc": 0.5776,
+      "coupling": 0.3595,
+      "partial": 0.0622
+    },
+    "Breast->Skin ST | PA-ConST (LocalCP)": {
+      "coverage": 0.9715,
+      "width": 4.2832,
+      "winkler": 4.611,
+      "auc": 0.5769,
+      "coupling": 0.3482,
+      "partial": 0.0622
+    },
+    "Breast->Skin ST | SplitCP": {
+      "coverage": 0.915,
+      "width": 3.1192,
+      "winkler": 3.8962,
+      "auc": 0.5779,
+      "coupling": 0.4092,
+      "partial": NaN
+    },
+    "External Breast (GSE243022) | Conf. Gaussian NLL": {
+      "coverage": 0.8335,
+      "width": 2.2303,
+      "winkler": 3.5453,
+      "auc": 0.6046,
+      "coupling": 0.4977,
+      "partial": -0.0307
+    },
+    "External Breast (GSE243022) | Gaussian NLL": {
+      "coverage": 0.836,
+      "width": 2.2294,
+      "winkler": 3.5003,
+      "auc": 0.6467,
+      "coupling": 0.2284,
+      "partial": -0.031
+    },
+    "External Breast (GSE243022) | PA-ConST (GlobalCP)": {
+      "coverage": 0.8196,
+      "width": 2.2249,
+      "winkler": 3.628,
+      "auc": 0.5899,
+      "coupling": 0.4372,
+      "partial": 0.1366
+    },
+    "External Breast (GSE243022) | PA-ConST (LocalCP)": {
+      "coverage": 0.8188,
+      "width": 2.2224,
+      "winkler": 3.6359,
+      "auc": 0.5891,
+      "coupling": 0.4293,
+      "partial": 0.1368
+    },
+    "External Breast (GSE243022) | SplitCP": {
+      "coverage": 0.8071,
+      "width": 2.1381,
+      "winkler": 3.6856,
+      "auc": 0.5838,
+      "coupling": 0.5966,
+      "partial": NaN
+    },
+    "ST->Visium Breast | Conf. Gaussian NLL": {
+      "coverage": 0.9139,
+      "width": 2.9141,
+      "winkler": 3.2653,
+      "auc": 0.57,
+      "coupling": 0.5448,
+      "partial": -0.1062
+    },
+    "ST->Visium Breast | Gaussian NLL": {
+      "coverage": 0.9466,
+      "width": 2.9559,
+      "winkler": 3.369,
+      "auc": 0.5945,
+      "coupling": 0.787,
+      "partial": -0.1154
+    },
+    "ST->Visium Breast | PA-ConST (GlobalCP)": {
+      "coverage": 0.9778,
+      "width": 3.8755,
+      "winkler": 3.9932,
+      "auc": 0.5507,
+      "coupling": 0.3676,
+      "partial": -0.0391
+    },
+    "ST->Visium Breast | PA-ConST (LocalCP)": {
+      "coverage": 0.9781,
+      "width": 3.903,
+      "winkler": 4.019,
+      "auc": 0.5492,
+      "coupling": 0.3545,
+      "partial": -0.0385
+    },
+    "ST->Visium Breast | SplitCP": {
+      "coverage": 0.9326,
+      "width": 3.1192,
+      "winkler": 3.444,
+      "auc": 0.5518,
+      "coupling": 0.5108,
+      "partial": NaN
+    }
+  }
+}

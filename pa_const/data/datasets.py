@@ -2,8 +2,8 @@
 
 Both cohorts pair full-resolution H&E histology images with spatial transcriptomics
 count matrices and exact spot pixel coordinates; HER2ST additionally provides
-board-certified pathologist region annotations on 7 representative slides for
-downstream spatial domain clustering (ARI/NMI) and DE-FDR validation.
+region annotations on 8 representative slides for
+downstream spatial domain clustering (ARI/NMI) and discovery agreement.
 """
 
 from __future__ import annotations

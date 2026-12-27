@@ -8,7 +8,7 @@ from training-fold EPS. In the forward pass:
 In the backward pass:
     - Gene head ``W_g`` receives 100% full gradient for every gene ``g``.
     - Shared backbone ``f_shared`` receives gradient scaled strictly by ``alpha_g``,
-      eliminating negative transfer (gradient pollution) from unpredictable genes.
+      attenuating selected contributions without assuming that interference is universal.
 """
 
 from __future__ import annotations

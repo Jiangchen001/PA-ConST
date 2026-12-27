@@ -7,6 +7,7 @@ results/tables/*.npz
 
 # Manuscript drafts & submission bundles (keep private outside public code repo)
 manuscript/
+scripts/21_build_fused_release.py
 
 # Python & IDE caches
 __pycache__/
@@ -17,3 +18,7 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+
+tmp/
+data/revision/
+GitHub_update/

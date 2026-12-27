@@ -1,6 +1,6 @@
 """Module C: Standard Split Conformal & Morphology-Localized Spatial Conformal Calibration.
 
-Computes finite-sample valid prediction intervals [mu - q*s, mu + q*s] using
+Computes empirical prediction intervals [mu - q*s, mu + q*s] using
 held-out calibration patient slides. The localized variant weights calibration spots
 by Gaussian RBF kernel similarity in L2-normalized pathology embedding space,
 adapting intervals locally to tissue morphology and cross-patient domain shift.
@@ -18,12 +18,12 @@ def weighted_quantile_matrix(
     weights: np.ndarray,
     q: float,
 ) -> np.ndarray:
-    """Compute exact weighted conformal quantile for each gene.
+    """Compute empirical morphology-weighted quantile for each gene.
 
     Args:
         scores: Calibration nonconformity scores, shape ``(n_cal, n_genes)``.
         weights: Non-negative spot weights for one test spot, shape ``(n_cal,)``.
-            Includes implicit weight ``w_inf = 1 / (sum(w) + 1)`` at +infinity (Tibshirani et al. 2019).
+            Includes unit test mass at infinity. Similarity weights imply no coverage guarantee.
         q: Target coverage level ``1 - alpha`` in ``(0, 1)``.
 
     Returns:
@@ -31,21 +31,27 @@ def weighted_quantile_matrix(
     """
     n_cal, n_genes = scores.shape
     w = np.asarray(weights, dtype=np.float64)
-    w_sum = float(w.sum()) + 1e-12
-    # Tibshirani et al. (2019) weighted conformal normalization (test point weight = max(w))
-    w_test = float(w.max()) if n_cal > 0 else 1.0
+    if n_cal == 0 or w.shape != (n_cal,) or not np.isfinite(w).all() or np.any(w < 0):
+        raise ValueError("Require one finite nonnegative weight per calibration row")
+    if not 0 < q < 1:
+        raise ValueError("Require a quantile strictly between zero and one")
+    w_sum = float(w.sum())
+    # Unit self-similarity under the Gaussian kernel.
+    w_test = 1.0
     p = w / (w_sum + w_test)
 
     order = np.argsort(scores, axis=0)  # (n_cal, G)
     sorted_scores = np.take_along_axis(scores, order, axis=0)
     sorted_p = p[order]  # (n_cal, G)
     cdf = np.cumsum(sorted_p, axis=0)
+    cdf[-1] = w_sum / (w_sum + w_test)
     # First index where cdf >= q
     idx = np.argmax(cdf >= q, axis=0)
-    # If never reaches q (due to w_test), clamp to max calibration score
+    # Preserve infinite endpoint if finite calibration mass is insufficient.
     never = cdf[-1, :] < q
-    idx[never] = n_cal - 1
-    return sorted_scores[idx, np.arange(n_genes)].astype(np.float32)
+    result = sorted_scores[idx, np.arange(n_genes)].astype(np.float32)
+    result[never] = np.inf
+    return result
 
 
 class SplitConformalBaseline:
@@ -66,8 +72,9 @@ class SplitConformalBaseline:
             scale_cal = np.ones_like(y_cal, dtype=np.float32)
         scores = np.abs(y_cal - mu_cal) / (scale_cal + self.eps)
         n = scores.shape[0]
-        level = min(1.0, np.ceil((1.0 - self.alpha) * (n + 1)) / n)
-        self.q_hat_ = np.quantile(scores, level, axis=0, method="higher").astype(np.float32)
+        ix = int(np.ceil((1.0 - self.alpha) * (n + 1))) - 1
+        self.q_hat_ = (np.partition(scores, ix, axis=0)[ix].astype(np.float32)
+                       if ix < n else np.full(scores.shape[1], np.inf, dtype=np.float32))
         return self
 
     def predict_interval(
